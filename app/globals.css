@@ -123,11 +123,8 @@ html.intro-on { overflow: hidden; }
 .tone-2 span { background-image: linear-gradient(95deg, #F2F0E8, #FFB45C 90%); --g: rgba(255,180,92,.26); }
 .row-track li:hover span { transform: scale(1.045); background-position: 100% 0; filter: drop-shadow(0 0 30px var(--g)) brightness(1.15); }
 @media (prefers-reduced-motion: reduce) {
-  .row-track { width: auto; display: block; animation: none; transform: none; }
-  .row-track ul:not(:first-child) { display: none; }
-  .row-window { -webkit-mask-image: none; mask-image: none; }
-  .row-group { flex-wrap: wrap; justify-content: flex-start; padding: 6px var(--pad) 14px; }
-  .row-track li { font-size: clamp(22px, 3vw, 40px); white-space: normal; }
+  .row-track { animation-duration: calc(var(--dur, 80s) * 3); }
+  .row-track li:hover span { transform: none; }
 }
 
 /* about + toolkit */
@@ -333,7 +330,8 @@ html.intro-on { overflow: hidden; }
   .gh-repos a span:nth-of-type(2), .gh-repos a span:nth-of-type(3) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  /* Keep the skill marquees moving gently; reduce motion elsewhere. */
+  *:not(.row-track), *::before, *::after { animation: none !important; transition: none !important; }
   .hero .line > span { transform: none; }
   .hero-left, .hero-right { opacity: 1; transform: none; }
 }
