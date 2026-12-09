@@ -77,12 +77,16 @@ function World({ hover, onHover }: P) {
   const reduce = useMemo(() => matchMedia("(prefers-reduced-motion: reduce)").matches, []);
   useFrame((_, dt) => {
     const m = g.current!;
+    // Keep the universe alive even when the visitor has reduced motion enabled.
+    // Reduced-motion mode uses a slower, calmer rotation instead of freezing the globe.
+    const spin = Math.min(dt, 0.05) * (reduce ? 0.045 : 0.12);
+
     if (target.current) {
       const diff = Math.atan2(Math.sin(target.current.y - m.rotation.y), Math.cos(target.current.y - m.rotation.y));
-      m.rotation.y += diff * 0.07;
+      m.rotation.y += diff * 0.07 + spin * 0.35;
       m.rotation.x += (target.current.x - m.rotation.x) * 0.07;
     } else if (!drag.current.on) {
-      m.rotation.y += drag.current.vx + (hover === null && !reduce ? Math.min(dt, 0.05) * 0.12 : 0);
+      m.rotation.y += drag.current.vx + spin;
       drag.current.vx *= 0.93;
     }
   });
